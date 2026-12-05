@@ -16,7 +16,7 @@ import { FaFireAlt } from "react-icons/fa";
 import Offers from "../components/Offers.jsx";
 
 const Home = () => {
-    const {products} = useSelector(state => state.products)
+    const {products,loading} = useSelector(state => state.products)
     const {categories} = useSelector(state => state.categories)
     const {promo} = useSelector(state => state.banners)
     const {user, isAuth} = useSelector(state => state.login)
@@ -102,14 +102,14 @@ const Home = () => {
         <>
             <Slider/>
             <ServicesSection/>
-            <AmazingDeals products={amazingPart1}/>
+            <AmazingDeals products={amazingPart1} loading={loading}/>
             <Promo promo={promoPart1}/>
-            <Express products={products} user={user} isAuth={isAuth}/>
+            <Express products={products} user={user} isAuth={isAuth} loading={loading}/>
             <Promo promo={promoPart2}/>
-            <AmazingDeals products={amazingPart2} isGreen={true}/>
+            <AmazingDeals products={amazingPart2} loading={loading} isGreen={true}/>
             <Categories/>
             <Promo promo={promoPart3}/>
-            <SliderBox products={products15}>
+            <SliderBox products={products15} >
                 <SliderBoxChildren catId={categoryId15}/>
             </SliderBox>
             <SliderBox products={products2}>
@@ -149,7 +149,7 @@ const Home = () => {
                     <h2 className="text-[16px] lg:text-[20px] text-[#1f1f1f] font-yekan-bold">داغ ترین چند ساعت گذشته</h2>
                 </div>
             </SliderBox>
-           <Offers offerProducts={offers}/>
+           <Offers offerProducts={offers} loading={loading}/>
         </>
     )
 }

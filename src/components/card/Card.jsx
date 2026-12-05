@@ -3,7 +3,7 @@ import React from 'react'
 const Card = ({title,price,discount,finalPrice,thumbnail}) => {
     return (
         <>
-            <div className="card-1 w-33.5 h-58 lg:w-42 lg:h-71 flex flex-col justify-between border border-black/10 p-2 bg-white">
+            <div className="card-1 w-33.5 h-58 lg:w-42 lg:h-71 flex flex-col justify-between border border-black/10 p-2 bg-white cursor-pointer">
                 <div className="img h-28.5 lg:h-41">
                     <img className="" src={thumbnail} alt=""/>
                 </div>

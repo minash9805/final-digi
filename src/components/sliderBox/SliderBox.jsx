@@ -10,7 +10,8 @@ import {useNavigate} from "react-router";
 import clsx from "clsx";
 import MiniCard from "../card/MiniCard.jsx";
 import TrendCard from "../card/TrendCard.jsx";
-
+import {useSelector} from "react-redux";
+import Loading from "../loading/Loading.jsx";
 const SliderBox = ({
                        products,
                        children,
@@ -24,10 +25,15 @@ const SliderBox = ({
     const navigate = useNavigate()
     const [isEnd, setIsEnd] = useState(false)
     const [isBegin, setIsBegin] = useState(true)
+    const {loading}=useSelector(state => state.products)
     return (
         <>
             <div
                 className={clsx("container-1  mx-auto my-5", productDetails === true ? "w-full" : "w-[95%] lg:w-[85%]")}>
+                {
+                    loading &&
+                    <Loading/>
+                }
                 <div
                     className={clsx("slider-box relative rounded-2xl p-4", isExpress ? "bg-[#FFF9E6]" : "lg:border lg:border-black/10")}>
                     {children}

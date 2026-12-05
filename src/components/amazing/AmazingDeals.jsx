@@ -11,10 +11,10 @@ import {useNavigate} from "react-router";
 import digiLogo from '/src/assets/images/e1.svg'
 import amazingLogo from '/src/assets/images/e2.svg'
 import { IoIosArrowBack } from "react-icons/io";
-
+import Loading from "../loading/Loading.jsx";
 import clsx from "clsx";
 import Timer from "./Timer.jsx";
-const AmazingDeals = ({products,isGreen}) => {
+const AmazingDeals = ({products,isGreen,loading}) => {
     const navigate=useNavigate()
     const [isEnd,setIsEnd]=useState(false)
     const [isBegin,setIsBegin]=useState(true)
@@ -22,6 +22,10 @@ const AmazingDeals = ({products,isGreen}) => {
         <>
             <div className="container-1 w-[95%] lg:w-[85%] mx-auto">
                 <div className={clsx("amazing-deals  p-3 lg:p-4  lg:pr-41 relative lg:rounded-2xl",isGreen ?"bg-[#6DBA29]":"bg-[#E3344E]")}>
+                    {
+                        loading &&
+                        <Loading/>
+                    }
                     <div className="digi-logo lg:absolute lg:top-0 lg:right-0 flex lg:flex-col justify-start pb-2 lg:items-center lg:justify-center gap-5 h-full lg:w-41">
                         <img className="w-6 lg:w-17" src={digiLogo} alt=""/>
                         <img className="w-25 lg:w-32" src={amazingLogo} alt=""/>

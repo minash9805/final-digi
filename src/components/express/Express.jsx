@@ -3,8 +3,8 @@ import SliderBox from "../sliderBox/SliderBox.jsx";
 import expressLogo from '/src/assets/images/express-logo.webp'
 import {IoIosArrowBack} from "react-icons/io";
 import clsx from "clsx";
-
-const Express = ({products, user,isAuth}) => {
+import Loading from "../loading/Loading.jsx";
+const Express = ({products, user,isAuth,loading}) => {
     const express = products.filter(item => {
         return item.isExpress
     }).slice(0, 10)
@@ -30,6 +30,10 @@ const Express = ({products, user,isAuth}) => {
     return (
         <>
             <div className="express">
+                {
+                    loading &&
+                    <Loading/>
+                }
                 <SliderBox products={filter} isExpress={true}>
                     <div className="express-header">
                         <div className="express-header-top flex justify-between items-center">
